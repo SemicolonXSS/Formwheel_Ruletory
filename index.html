@@ -33,7 +33,7 @@ function diagnose(){
 }
 function demo(){
  // Installs on an unused 5-cell row without touching an existing factory.
- const rowStart=Array.from({length:H},(_,y)=>y*W).find(start=>Array.from({length:5},(_,k)=>s.cells[start+k]).every(c=>c.type==='empty'));
+ const rowStart=Array.from({length:H},(_,y)=>Array.from({length:Math.max(0,W-4)},(_,x)=>y*W+x)).flat().find(start=>Array.from({length:5},(_,k)=>s.cells[start+k]).every(c=>c.type==='empty'));
  if(rowStart===undefined){note('샘플 설치에 필요한 빈 가로 5칸이 없어. 빈 공간을 만들어 줘.');return}
  const metalCost=2+2+1+1+2,coinCost=10+8+3+3+6;
  if(s.r.metal<metalCost||s.r.coins<coinCost){note('샘플 설치 비용 부족: 금속 '+metalCost+'개 / 코인 '+coinCost+'개 필요. 금속 구매나 복구 지원을 이용해 줘.');return}
